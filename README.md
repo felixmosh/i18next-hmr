@@ -3,13 +3,14 @@
 [![npm](https://img.shields.io/npm/v/i18next-hmr.svg)](https://www.npmjs.com/package/i18next-hmr)
 ![CI](https://github.com/felixmosh/i18next-hmr/workflows/CI/badge.svg)
 
-I18Next HMR🔥 webpack / vite plugin that allows reload translation resources instantly on the client &amp; the server.
+I18Next HMR🔥 webpack / vite / turbopack plugin that allows reload translation resources instantly on the client &amp; the server.
 
 ## Requirements
 
 - Node.js v10 or above
 - Webpack v4.x - v5.x
 - Vite v3
+- Next.js with Turbopack
 
 
 ## Installation
@@ -68,6 +69,31 @@ instance.init(options, callback);
 
 module.exports = instance;
 ```
+
+### Next.js with Turbopack
+
+Add the Turbopack rule to your `next.config.js` (or `next.config.mjs`):
+
+```js
+// next.config.js
+const path = require('path');
+const { i18nextHmrTurbopackRule } = require('i18next-hmr/turbopack');
+
+module.exports = {
+  turbopack: {
+    rules: i18nextHmrTurbopackRule({
+      localeDirs: [path.resolve(__dirname, 'public/locales')],
+      // For multiple locales directories:
+      // localeDirs: [
+      //   path.resolve(__dirname, 'public/locales'),
+      //   path.resolve(__dirname, 'src/locales'),
+      // ],
+    }),
+  },
+};
+```
+
+The runtime side uses the same `HMRPlugin` with the `webpack` options (`client` / `server`) as shown above, since Next.js Turbopack implements the webpack HMR runtime API.
 
 
 

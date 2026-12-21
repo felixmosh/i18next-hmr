@@ -1,12 +1,14 @@
 {
   "name": "i18next-hmr",
   "version": "3.3.5",
-  "description": "I18Next HMR🔥 webpack / vite plugin that allows reload translation resources instantly on the client & the server.",
+  "description": "I18Next HMR🔥 webpack / vite / turbopack plugin that allows reload translation resources instantly on the client & the server.",
   "keywords": [
     "i18next",
     "HMR",
     "webpack",
     "vite",
+    "turbopack",
+    "next.js",
     "plugin"
   ],
   "homepage": "https://github.com/felixmosh/i18next-hmr",
@@ -23,7 +25,8 @@
   "exports": {
     "./plugin": "./lib/plugin.js",
     "./webpack": "./lib/webpack/plugin.js",
-    "./vite": "./lib/vite/plugin.js"
+    "./vite": "./lib/vite/plugin.js",
+    "./turbopack": "./lib/turbopack/plugin.js"
   },
   "typesVersions": {
     "*": {
@@ -35,6 +38,9 @@
       ],
       "vite": [
         "./lib/vite/plugin.d.ts"
+      ],
+      "turbopack": [
+        "./lib/turbopack/plugin.d.ts"
       ]
     }
   },
